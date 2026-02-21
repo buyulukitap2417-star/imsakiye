@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isparta Ramazan İmsakiyesi 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        ramadan: {
+                            dark: '#0f172a',
+                            card: 'rgba(30, 41, 59, 0.7)',
+                            accent: '#f59e0b', // Amber
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #020617 0%, #1e1b4b 50%, #0f172a 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
+        }
+        
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+
+        /* Shimmer loading effect */
+        .shimmer {
+            background: #1e293b;
+            background-image: linear-gradient(to right, #1e293b 0%, #334155 20%, #1e293b 40%, #1e293b 100%);
+            background-repeat: no-repeat;
+            background-size: 800px 100%; 
+            animation-duration: 1.5s;
+            animation-fill-mode: forwards; 
+            animation-iteration-count: infinite;
+            animation-name: placeholderShimmer;
+            animation-timing-function: linear;
+        }
+
+        @keyframes placeholderShimmer {
+            0% { background-position: -468px 0; }
+            100% { background-position: 468px 0; }
+        }
+
+        /* Custom Scrollbar for Modal */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center">
+
+    <!-- Background decorative elements -->
+    <div class="fixed top-10 left-10 text-amber-500/10 text-9xl -z-10 animate-pulse"><i class="fa-solid fa-moon"></i></div>
+    <div class="fixed bottom-10 right-10 text-amber-500/10 text-9xl -z-10 animate-pulse" style="animation-delay: 1.5s;"><i class="fa-solid fa-star"></i></div>
+
+    <header class="w-full max-w-6xl text-center mb-10 mt-4">
+        <div class="inline-flex items-center justify-center space-x-3 mb-2">
+            <i class="fa-solid fa-mosque text-3xl text-ramadan-accent"></i>
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Isparta İmsakiyesi</h1>
+            <i class="fa-solid fa-star-and-crescent text-3xl text-ramadan-accent"></i>
+        </div>
+        <p class="text-slate-400 text-lg">2026 Ramazan Ayı</p>
+    </header>
+
+    <main class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+        
+        <!-- COUNTDOWN CARD -->
+        <div class="glass-card col-span-1 md:col-span-2 lg:col-span-2 p-8 flex flex-col justify-center items-center relative overflow-hidden text-center min-h-[250px]">
+            <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent"></div>
+            
+            <h2 id="countdown-title" class="text-2xl md:text-3xl font-medium text-slate-300 mb-2 relative z-10">Zaman Hesaplanıyor...</h2>
+            <div id="countdown-timer" class="text-5xl md:text-7xl font-bold text-ramadan-accent tracking-wider font-mono my-4 relative z-10 drop-shadow-lg">
+                --:--:--
+            </div>
+            <p id="target-time-display" class="text-lg text-slate-400 relative z-10">Lütfen bekleyin...</p>
+            <p id="current-date-display" class="text-sm text-slate-500 mt-4 relative z-10 font-medium"></p>
+        </div>
+
+        <!-- WEATHER CARD -->
+        <div class="glass-card col-span-1 p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-semibold"><i class="fa-solid fa-cloud-sun text-ramadan-accent mr-2"></i> Hava Durumu</h3>
+                <span class="text-sm text-slate-400">Isparta</span>
+            </div>
+            <div id="weather-content" class="flex flex-col items-center justify-center flex-grow">
+                <div class="shimmer w-20 h-20 rounded-full mb-3"></div>
+                <div class="shimmer w-24 h-6 rounded"></div>
+            </div>
+        </div>
+
+        <!-- PRAYER TIMES CARD -->
+        <div class="glass-card col-span-1 md:col-span-3 lg:col-span-1 p-6">
+            <h3 class="text-xl font-semibold mb-6 border-b border-slate-700 pb-2">
+                <i class="fa-solid fa-clock text-ramadan-accent mr-2"></i> Günün Vakitleri
+            </h3>
+            <div id="prayer-times-grid" class="grid grid-cols-2 gap-4">
+                <!-- Injected via JS -->
+            </div>
+            <button onclick="openModal()" class="w-full mt-6 bg-slate-800 hover:bg-slate-700 transition-colors py-3 rounded-lg text-sm font-medium border border-slate-600">
+                <i class="fa-solid fa-calendar-days mr-2"></i> Tüm İmsakiyeyi Gör
+            </button>
+        </div>
+
+        <!-- AYAH OF THE DAY CARD -->
+        <div class="glass-card col-span-1 lg:col-span-1 p-6 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i class="fa-solid fa-book-quran text-6xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-4 text-ramadan-accent">Günün Ayeti</h3>
+            <div id="ayah-content" class="text-slate-300 italic leading-relaxed relative z-10 min-h-[100px]">
+                <div class="space-y-3">
+                    <div class="shimmer h-4 w-full rounded"></div>
+                    <div class="shimmer h-4 w-5/6 rounded"></div>
+                    <div class="shimmer h-4 w-4/6 rounded"></div>
+                </div>
+            </div>
+            <div id="ayah-source" class="mt-4 text-sm font-semibold text-slate-400 text-right"></div>
+        </div>
+
+        <!-- QUOTE OF THE DAY CARD -->
+        <div class="glass-card col-span-1 lg:col-span-1 p-6 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i class="fa-solid fa-quote-right text-6xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-4 text-emerald-400">Günün Sözü</h3>
+            <div id="quote-content" class="text-slate-300 italic leading-relaxed relative z-10 min-h-[100px]">
+                <div class="space-y-3">
+                    <div class="shimmer h-4 w-full rounded"></div>
+                    <div class="shimmer h-4 w-full rounded"></div>
+                    <div class="shimmer h-4 w-3/6 rounded"></div>
+                </div>
+            </div>
+            <div id="quote-source" class="mt-4 text-sm font-semibold text-slate-400 text-right"></div>
+        </div>
+
+    </main>
+
+    <!-- FULL SCHEDULE MODAL -->
+    <div id="imsakiye-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex justify-center items-center opacity-0 transition-opacity duration-300 p-4">
+        <div class="glass-card w-full max-w-4xl max-h-[85vh] flex flex-col relative transform scale-95 transition-transform duration-300" id="modal-content-div">
+            
+            <div class="flex justify-between items-center p-6 border-b border-slate-700">
+                <h2 class="text-2xl font-bold"><i class="fa-solid fa-calendar-alt text-ramadan-accent mr-2"></i> 2026 Isparta İmsakiyesi</h2>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="overflow-auto p-2 md:p-6 flex-grow">
+                <table class="w-full text-left text-sm md:text-base border-collapse">
+                    <thead class="sticky top-0 bg-slate-900 border-b border-slate-700 shadow-md">
+                        <tr>
+                            <th class="p-3 font-semibold text-slate-300">Tarih</th>
+                            <th class="p-3 font-semibold text-amber-400 text-center">İmsak</th>
+                            <th class="p-3 font-semibold text-slate-300 text-center">Güneş</th>
+                            <th class="p-3 font-semibold text-slate-300 text-center">Öğle</th>
+                            <th class="p-3 font-semibold text-slate-300 text-center">İkindi</th>
+                            <th class="p-3 font-semibold text-amber-400 text-center">Akşam</th>
+                            <th class="p-3 font-semibold text-slate-300 text-center">Yatsı</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modal-table-body" class="divide-y divide-slate-800/50">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. CONFIGURATION & DATA ---
+        // Gemini API Configuration (Environment provided)
+        const apiKey = "AIzaSyAv7dP0c4EFcCD2Npi1rE_qKqMD_SS6fAk"; 
+        
+        // Parsed Imsakiye Data for Isparta 2026
+        const imsakiyeData = [
+            { day: 1, date: "19 Şubat 2026", imsak: "06:15", gunes: "07:36", ogle: "13:17", ikindi: "16:18", aksam: "18:47", yatsi: "20:03" },
+            { day: 2, date: "20 Şubat 2026", imsak: "06:14", gunes: "07:35", ogle: "13:17", ikindi: "16:19", aksam: "18:48", yatsi: "20:04" },
+            { day: 3, date: "21 Şubat 2026", imsak: "06:13", gunes: "07:34", ogle: "13:16", ikindi: "16:20", aksam: "18:49", yatsi: "20:05" },
+            { day: 4, date: "22 Şubat 2026", imsak: "06:12", gunes: "07:32", ogle: "13:16", ikindi: "16:21", aksam: "18:50", yatsi: "20:06" },
+            { day: 5, date: "23 Şubat 2026", imsak: "06:11", gunes: "07:31", ogle: "13:16", ikindi: "16:21", aksam: "18:51", yatsi: "20:07" },
+            { day: 6, date: "24 Şubat 2026", imsak: "06:09", gunes: "07:30", ogle: "13:16", ikindi: "16:22", aksam: "18:52", yatsi: "20:08" },
+            { day: 7, date: "25 Şubat 2026", imsak: "06:08", gunes: "07:28", ogle: "13:16", ikindi: "16:23", aksam: "18:54", yatsi: "20:09" },
+            { day: 8, date: "26 Şubat 2026", imsak: "06:07", gunes: "07:27", ogle: "13:16", ikindi: "16:24", aksam: "18:55", yatsi: "20:10" },
+            { day: 9, date: "27 Şubat 2026", imsak: "06:05", gunes: "07:26", ogle: "13:16", ikindi: "16:24", aksam: "18:56", yatsi: "20:11" },
+            { day: 10, date: "28 Şubat 2026", imsak: "06:04", gunes: "07:24", ogle: "13:15", ikindi: "16:25", aksam: "18:57", yatsi: "20:12" },
+            { day: 11, date: "1 Mart 2026", imsak: "06:03", gunes: "07:23", ogle: "13:15", ikindi: "16:25", aksam: "18:58", yatsi: "20:13" },
+            { day: 12, date: "2 Mart 2026", imsak: "06:01", gunes: "07:21", ogle: "13:15", ikindi: "16:26", aksam: "18:59", yatsi: "20:14" },
+            { day: 13, date: "3 Mart 2026", imsak: "06:00", gunes: "07:20", ogle: "13:15", ikindi: "16:27", aksam: "19:00", yatsi: "20:15" },
+            { day: 14, date: "4 Mart 2026", imsak: "05:59", gunes: "07:19", ogle: "13:15", ikindi: "16:27", aksam: "19:01", yatsi: "20:16" },
+            { day: 15, date: "5 Mart 2026", imsak: "05:57", gunes: "07:17", ogle: "13:14", ikindi: "16:28", aksam: "19:02", yatsi: "20:17" },
+            { day: 16, date: "6 Mart 2026", imsak: "05:56", gunes: "07:16", ogle: "13:14", ikindi: "16:29", aksam: "19:03", yatsi: "20:18" },
+            { day: 17, date: "7 Mart 2026", imsak: "05:54", gunes: "07:14", ogle: "13:14", ikindi: "16:29", aksam: "19:04", yatsi: "20:18" },
+            { day: 18, date: "8 Mart 2026", imsak: "05:53", gunes: "07:13", ogle: "13:14", ikindi: "16:30", aksam: "19:05", yatsi: "20:19" },
+            { day: 19, date: "9 Mart 2026", imsak: "05:51", gunes: "07:11", ogle: "13:13", ikindi: "16:30", aksam: "19:05", yatsi: "20:20" },
+            { day: 20, date: "10 Mart 2026", imsak: "05:50", gunes: "07:10", ogle: "13:13", ikindi: "16:31", aksam: "19:06", yatsi: "20:21" },
+            { day: 21, date: "11 Mart 2026", imsak: "05:48", gunes: "07:08", ogle: "13:13", ikindi: "16:31", aksam: "19:07", yatsi: "20:22" },
+            { day: 22, date: "12 Mart 2026", imsak: "05:47", gunes: "07:07", ogle: "13:13", ikindi: "16:32", aksam: "19:08", yatsi: "20:23" },
+            { day: 23, date: "13 Mart 2026", imsak: "05:45", gunes: "07:06", ogle: "13:12", ikindi: "16:32", aksam: "19:09", yatsi: "20:24" },
+            { day: 24, date: "14 Mart 2026", imsak: "05:44", gunes: "07:04", ogle: "13:12", ikindi: "16:33", aksam: "19:10", yatsi: "20:25" },
+            { day: 25, date: "15 Mart 2026", imsak: "05:42", gunes: "07:03", ogle: "13:12", ikindi: "16:33", aksam: "19:11", yatsi: "20:26" },
+            { day: 26, date: "16 Mart 2026", imsak: "05:41", gunes: "07:01", ogle: "13:12", ikindi: "16:34", aksam: "19:12", yatsi: "20:27" },
+            { day: 27, date: "17 Mart 2026", imsak: "05:39", gunes: "07:00", ogle: "13:11", ikindi: "16:34", aksam: "19:13", yatsi: "20:28", isKadir: true },
+            { day: 28, date: "18 Mart 2026", imsak: "05:37", gunes: "06:58", ogle: "13:11", ikindi: "16:35", aksam: "19:14", yatsi: "20:29" },
+            { day: 29, date: "19 Mart 2026", imsak: "05:36", gunes: "06:56", ogle: "13:11", ikindi: "16:35", aksam: "19:15", yatsi: "20:30" }
+        ];
+
+        const trMonths = {"Ocak":0, "Şubat":1, "Mart":2, "Nisan":3, "Mayıs":4, "Haziran":5, "Temmuz":6, "Ağustos":7, "Eylül":8, "Ekim":9, "Kasım":10, "Aralık":11};
+
+        let countdownInterval;
+
+        // --- 2. UTILITY FUNCTIONS ---
+        
+        // Convert "19 Şubat 2026" & "06:15" to JS Date Object
+        function parseDateTime(dateStr, timeStr) {
+            const parts = dateStr.split(" ");
+            const day = parseInt(parts[0]);
+            const monthStr = parts[1];
+            const year = parseInt(parts[2]);
+            const month = trMonths[monthStr];
+            
+            const timeParts = timeStr.split(":");
+            const hours = parseInt(timeParts[0]);
+            const minutes = parseInt(timeParts[1]);
+
+            return new Date(year, month, day, hours, minutes, 0, 0);
+        }
+
+        // Format Date nicely
+        function formatDateTr(date) {
+            const days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+            const months = Object.keys(trMonths);
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()} ${days[date.getDay()]}`;
+        }
+
+        function padZero(num) {
+            return num < 10 ? '0' + num : num;
+        }
+
+        // --- 3. COUNTDOWN & PRAYER TIMES LOGIC ---
+
+        function updateApp() {
+            const now = new Date();
+            document.getElementById('current-date-display').innerText = `Bugün: ${formatDateTr(now)}`;
+
+            // Find today's data in Imsakiye
+            let todayData = null;
+            let tomorrowData = null;
+            let todayIndex = -1;
+
+            // Basic matching by Date (ignoring time)
+            for(let i=0; i < imsakiyeData.length; i++) {
+                const itemDate = parseDateTime(imsakiyeData[i].date, "00:00");
+                if (now.getFullYear() === itemDate.getFullYear() && 
+                    now.getMonth() === itemDate.getMonth() && 
+                    now.getDate() === itemDate.getDate()) {
+                    todayData = imsakiyeData[i];
+                    todayIndex = i;
+                    break;
+                }
+            }
+
+            // Determine Target Time (Sahur or Iftar)
+            let targetTime = null;
+            let title = "";
+            let timeInfo = "";
+
+            if (!todayData) {
+                // If today is BEFORE Ramadan starts
+                const firstDay = parseDateTime(imsakiyeData[0].date, imsakiyeData[0].imsak);
+                if (now < firstDay) {
+                    title = "Ramazan'a Kalan Süre";
+                    targetTime = firstDay;
+                    timeInfo = `İlk Sahur: ${imsakiyeData[0].date} - ${imsakiyeData[0].imsak}`;
+                    renderPrayerBox(imsakiyeData[0], false); // show first day times safely
+                } else {
+                    // After Ramadan
+                    title = "Ramazan Bayramınız Mübarek Olsun";
+                    document.getElementById('countdown-timer').innerText = "Ramazan Bitti";
+                    document.getElementById('target-time-display').innerText = "Seneye görüşmek üzere...";
+                    renderPrayerBox(imsakiyeData[imsakiyeData.length-1], false);
+                    return;
+                }
+            } else {
+                // We are in Ramadan
+                renderPrayerBox(todayData, true);
+
+                const imsakTime = parseDateTime(todayData.date, todayData.imsak);
+                const aksamTime = parseDateTime(todayData.date, todayData.aksam);
+
+                if (now < imsakTime) {
+                    title = "Sahura Kalan Süre";
+                    targetTime = imsakTime;
+                    timeInfo = `İmsak Vakti: ${todayData.imsak}`;
+                } else if (now < aksamTime) {
+                    title = "İftara Kalan Süre";
+                    targetTime = aksamTime;
+                    timeInfo = `İftar Vakti: ${todayData.aksam}`;
+                } else {
+                    // Passed today's Iftar. Looking for Tomorrow's Sahur.
+                    title = "Sahura Kalan Süre";
+                    if (todayIndex + 1 < imsakiyeData.length) {
+                        tomorrowData = imsakiyeData[todayIndex + 1];
+                        targetTime = parseDateTime(tomorrowData.date, tomorrowData.imsak);
+                        timeInfo = `Yarınki İmsak: ${tomorrowData.imsak}`;
+                    } else {
+                        title = "Ramazan Bayramına Kalan Süre";
+                        // Approximation for Eid morning
+                        targetTime = parseDateTime(todayData.date, "06:00"); 
+                        targetTime.setDate(targetTime.getDate() + 1);
+                        timeInfo = "Bayram Namazı";
+                    }
+                }
+            }
+
+            // Timer Tick
+            document.getElementById('countdown-title').innerText = title;
+            document.getElementById('target-time-display').innerText = timeInfo;
+
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            countdownInterval = setInterval(() => {
+                const currentTime = new Date();
+                const diff = targetTime - currentTime;
+
+                if (diff <= 0) {
+                    clearInterval(countdownInterval);
+                    updateApp(); // Recalculate states
+                    return;
+                }
+
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown-timer').innerText = 
+                    `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)}`;
+            }, 1000);
+        }
+
+        function renderPrayerBox(dayData, isToday) {
+            const container = document.getElementById('prayer-times-grid');
+            
+            const times = [
+                { name: 'İmsak', time: dayData.imsak, icon: 'fa-cloud-moon' },
+                { name: 'Güneş', time: dayData.gunes, icon: 'fa-sun' },
+                { name: 'Öğle', time: dayData.ogle, icon: 'fa-sun' },
+                { name: 'İkindi', time: dayData.ikindi, icon: 'fa-cloud-sun' },
+                { name: 'Akşam', time: dayData.aksam, icon: 'fa-moon', isAksam: true },
+                { name: 'Yatsı', time: dayData.yatsi, icon: 'fa-star' },
+            ];
+
+            let html = '';
+            times.forEach(t => {
+                const highlightClass = t.isAksam ? 'text-amber-400 font-bold border-amber-500/30 bg-amber-500/10' : 'text-slate-200 border-white/10 bg-white/5';
+                html += `
+                    <div class="flex items-center justify-between p-3 rounded-lg border ${highlightClass}">
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fa-solid ${t.icon} w-6 text-center opacity-70"></i>
+                            <span class="ml-2">${t.name}</span>
+                        </div>
+                        <span class="font-mono text-lg">${t.time}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // --- 4. API INTEGRATIONS ---
+
+        // Exponential backoff fetch for Gemini
+        async function fetchGeminiContent(prompt, retries = 5) {
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    });
+                    
+                    if (!response.ok) throw new Error(`API Hatası: ${response.status}`);
+                    
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    if (i === retries - 1) {
+                        console.error("Gemini API Error after retries:", error);
+                        return null;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delays[i]));
+                }
+            }
+        }
+
+        async function loadAiContents() {
+            // Prompts
+            const ayetPrompt = "Ramazan ayına, oruca veya güzel ahlaka uygun, Kur'an-ı Kerim'den kısa bir ayet meali yaz. Sadece meal ve sure adını/ayet numarasını ver. Format: 'Ayet meali' - Sure Adı Suresi, X. Ayet";
+            const sozPrompt = "Ramazan ayının maneviyatı veya İslam'da güzel ahlak ile ilgili İslam alimlerinden, sahabeden veya Hz. Muhammed'den (sav) çok kısa, etkileyici bir söz yaz. Sadece söz ve kaynağını ver.";
+
+            // Fetch Ayah
+            fetchGeminiContent(ayetPrompt).then(res => {
+                const container = document.getElementById('ayah-content');
+                const sourceContainer = document.getElementById('ayah-source');
+                if (res) {
+                    const parts = res.split('-');
+                    const mainText = parts[0].trim().replace(/['"]/g, '');
+                    const sourceText = parts.length > 1 ? parts.slice(1).join('-').trim() : '';
+                    
+                    container.innerHTML = `"${mainText}"`;
+                    sourceContainer.innerText = sourceText;
+                } else {
+                    container.innerHTML = "Sistem geçici olarak ayet getiremedi.";
+                    sourceContainer.innerText = "";
+                }
+            });
+
+            // Fetch Quote
+            fetchGeminiContent(sozPrompt).then(res => {
+                const container = document.getElementById('quote-content');
+                const sourceContainer = document.getElementById('quote-source');
+                if (res) {
+                    const parts = res.split('-');
+                    const mainText = parts[0].trim().replace(/['"]/g, '');
+                    const sourceText = parts.length > 1 ? parts.slice(1).join('-').trim() : '';
+                    
+                    container.innerHTML = `"${mainText}"`;
+                    sourceContainer.innerText = sourceText;
+                } else {
+                    container.innerHTML = "Sistem geçici olarak söz getiremedi.";
+                    sourceContainer.innerText = "";
+                }
+            });
+        }
+
+        // Open-Meteo Free API (No key required)
+        async function loadWeather() {
+            try {
+                // Isparta Coordinates
+                const lat = 37.7648;
+                const lon = 30.5566;
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                const temp = Math.round(data.current_weather.temperature);
+                const code = data.current_weather.weathercode;
+                
+                // Simple WMO weather code to icon/text map
+                let icon = 'fa-sun';
+                let text = 'Açık';
+                
+                if (code >= 1 && code <= 3) { icon = 'fa-cloud-sun'; text = 'Parçalı Bulutlu'; }
+                else if (code >= 45 && code <= 48) { icon = 'fa-smog'; text = 'Sisli'; }
+                else if (code >= 51 && code <= 69) { icon = 'fa-cloud-rain'; text = 'Yağmurlu'; }
+                else if (code >= 71 && code <= 79) { icon = 'fa-snowflake'; text = 'Karlı'; }
+                else if (code >= 80 && code <= 99) { icon = 'fa-cloud-bolt'; text = 'Fırtınalı'; }
+
+                document.getElementById('weather-content').innerHTML = `
+                    <div class="text-5xl text-amber-400 mb-2"><i class="fa-solid ${icon}"></i></div>
+                    <div class="text-3xl font-bold">${temp}°C</div>
+                    <div class="text-slate-400 mt-1">${text}</div>
+                `;
+            } catch (err) {
+                console.error("Hava durumu yüklenemedi:", err);
+                document.getElementById('weather-content').innerHTML = `
+                    <div class="text-slate-400 text-sm">Hava durumu bilgisi alınamadı.</div>
+                `;
+            }
+        }
+
+        // --- 5. MODAL LOGIC ---
+        
+        function populateModal() {
+            const tbody = document.getElementById('modal-table-body');
+            let html = '';
+            
+            imsakiyeData.forEach(day => {
+                const isKadir = day.isKadir ? 'bg-amber-900/30 border-l-4 border-amber-500' : 'hover:bg-slate-800/50 transition-colors';
+                const kadirBadge = day.isKadir ? '<br><span class="text-xs text-amber-400 font-semibold inline-block mt-1">Kadir Gecesi</span>' : '';
+                
+                html += `
+                    <tr class="${isKadir}">
+                        <td class="p-3 text-slate-200">${day.date} ${kadirBadge}</td>
+                        <td class="p-3 font-mono text-amber-400 text-center font-bold">${day.imsak}</td>
+                        <td class="p-3 font-mono text-slate-300 text-center">${day.gunes}</td>
+                        <td class="p-3 font-mono text-slate-300 text-center">${day.ogle}</td>
+                        <td class="p-3 font-mono text-slate-300 text-center">${day.ikindi}</td>
+                        <td class="p-3 font-mono text-amber-400 text-center font-bold">${day.aksam}</td>
+                        <td class="p-3 font-mono text-slate-300 text-center">${day.yatsi}</td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function openModal() {
+            const modal = document.getElementById('imsakiye-modal');
+            const content = document.getElementById('modal-content-div');
+            modal.classList.remove('hidden');
+            // small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imsakiye-modal');
+            const content = document.getElementById('modal-content-div');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // match transition duration
+        }
+
+        // Close modal on outside click
+        document.getElementById('imsakiye-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // --- INIT ---
+        window.onload = () => {
+            updateApp();
+            populateModal();
+            loadWeather();
+            loadAiContents();
+        };
+
+    </script>
+</body>
+</html>
